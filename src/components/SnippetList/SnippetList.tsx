@@ -59,14 +59,18 @@ export function SnippetList({
       />
       {/* リスト */}
       <div style={{ flex: 1, overflowY: "auto" }}>
-        {filtered.map((snippet, i) => (
-          <SnippetItem
-            key={filteredIndices[i]}
-            snippet={snippet}
-            selected={filteredIndices[i] === selectedIndex}
-            onClick={() => onSelect(filteredIndices[i]!)}
-          />
-        ))}
+        {filtered.map((snippet, i) => {
+          const originalIndex = filteredIndices[i];
+          if (originalIndex === undefined) return null;
+          return (
+            <SnippetItem
+              key={originalIndex}
+              snippet={snippet}
+              selected={originalIndex === selectedIndex}
+              onClick={() => onSelect(originalIndex)}
+            />
+          );
+        })}
       </div>
       {/* フッター */}
       <div

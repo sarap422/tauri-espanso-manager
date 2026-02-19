@@ -94,6 +94,10 @@ function App() {
 
   // コピー
   const handleCopy = useCallback(() => {
+    if (!navigator.clipboard?.writeText) {
+      showToast("コピーに失敗しました", "error");
+      return;
+    }
     navigator.clipboard.writeText(editReplace).then(
       () => showToast("コピーしました", "success"),
       () => showToast("コピーに失敗しました", "error"),

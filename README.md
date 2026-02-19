@@ -32,8 +32,8 @@ Tauri 2.x + React 18 + TypeScript で構築。`base.yml` の直接読み書き�
 ### インストール
 
 ```bash
-git clone https://github.com/your-username/tool-espanso-manager.git
-cd tool-espanso-manager
+git clone https://github.com/sarap422/tauri-espanso-manager.git
+cd tauri-espanso-manager
 npm install
 ```
 

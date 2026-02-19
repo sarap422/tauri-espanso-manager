@@ -14,22 +14,22 @@ fn build_default_base_yml_path(home_dir: &str, os: &str) -> String {
 }
 
 #[tauri::command]
-pub fn get_default_base_yml_path() -> String {
+pub fn get_default_base_yml_path() -> Result<String, String> {
     let home = dirs::home_dir()
         .map(|p| p.to_string_lossy().to_string())
-        .unwrap_or_default();
+        .ok_or_else(|| "ホームディレクトリが見つかりません".to_string())?;
 
     #[cfg(target_os = "macos")]
     {
-        build_default_base_yml_path(&home, "macos")
+        Ok(build_default_base_yml_path(&home, "macos"))
     }
     #[cfg(target_os = "windows")]
     {
-        build_default_base_yml_path(&home, "windows")
+        Ok(build_default_base_yml_path(&home, "windows"))
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
-        build_default_base_yml_path(&home, "linux")
+        Ok(build_default_base_yml_path(&home, "linux"))
     }
 }
 
@@ -42,17 +42,21 @@ pub async fn launch_espanso(espanso_path: Option<String>) -> Result<(), String> 
     #[cfg(not(target_os = "windows"))]
     let args = vec!["start"];
 
-    match std::process::Command::new(&cmd).args(&args).spawn() {
-        Ok(_) => Ok(()),
-        Err(e) => {
-            // "already running" 系のエラーはスキップ
-            let msg = e.to_string();
-            if msg.contains("already") {
+    match std::process::Command::new(&cmd).args(&args).output() {
+        Ok(output) => {
+            if output.status.success() {
                 Ok(())
             } else {
-                Err(format!("Espanso 起動エラー: {}", e))
+                let stderr = String::from_utf8_lossy(&output.stderr);
+                // "already running" 系のメッセージはスキップ
+                if stderr.contains("already") {
+                    Ok(())
+                } else {
+                    Err(format!("Espanso 起動エラー: {}", stderr))
+                }
             }
         }
+        Err(e) => Err(format!("Espanso 起動エラー: {}", e)),
     }
 }
 

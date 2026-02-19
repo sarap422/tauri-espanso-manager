@@ -11,7 +11,7 @@ export function toCsv(snippets: Snippet[]): string {
 }
 
 function snippetToCsvLine(snippet: Snippet): string {
-  const trigger = snippet.trigger;
+  const trigger = escapeCsvValue(snippet.trigger);
   const replace = escapeCsvValue(snippet.replace);
   return `trigger: \t"${trigger}"\treplace:\t"${replace}"`;
 }

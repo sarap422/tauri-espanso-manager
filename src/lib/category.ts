@@ -48,7 +48,5 @@ export function getCategory(trigger: string): Category {
  * 全カテゴリのリストを返す（フィルタ用チップ表示向け）。
  */
 export function getAllCategories(): Category[] {
-  const unique = CATEGORIES.map((c) => c.category);
-  unique.push(GENERAL_CATEGORY);
-  return unique;
+  return [...CATEGORIES.map((c) => c.category), GENERAL_CATEGORY];
 }

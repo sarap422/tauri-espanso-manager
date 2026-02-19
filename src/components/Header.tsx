@@ -44,7 +44,7 @@ export function Header({ onImport, onExportYaml, onExportCsv, onSave, onOpenSett
           Espanso Manager
         </span>
         <span style={{ fontSize: 11, color: theme.text.muted }}>
-          {snippetCount} snippets
+          {snippetCount} {snippetCount === 1 ? "snippet" : "snippets"}
         </span>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
@@ -73,7 +73,7 @@ export function Header({ onImport, onExportYaml, onExportCsv, onSave, onOpenSett
           <Save size={14} />
           {isDirty ? "● Save" : "Save"}
         </button>
-        <button style={btnStyle} onClick={onOpenSettings} title="設定">
+        <button style={btnStyle} onClick={onOpenSettings} title="設定" aria-label="設定">
           <Settings size={14} />
         </button>
       </div>

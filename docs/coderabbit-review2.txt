@@ -1,0 +1,200 @@
+Starting CodeRabbit review in plain text mode...
+
+Connecting to review service
+Setting up
+Analyzing
+Reviewing
+
+============================================================================
+File: src-tauri/src/commands/file_io.rs
+Line: 2 to 3
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/src/commands/file_io.rs around lines 2 - 3, The read_file function currently reads arbitrary paths from the frontend; add path validation to prevent traversal by resolving the incoming path, ensuring it is canonicalized and confined to an allowed base (e.g., the app data directory obtained via tauri::api::path), and return an error if the resolved path does not start with that allowed base. Implement a helper like validate_path(requested: &str, allowed_base: &PathBuf) -> Result called from read_file to canonicalize the input, check starts_with(allowed_base), and only then call std::fs::read_to_string on the validated PathBuf; ensure all error cases are mapped to meaningful Err(String) messages.
+
+
+
+============================================================================
+File: src-tauri/src/commands/file_io.rs
+Line: 13 to 16
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/src/commands/file_io.rs around lines 13 - 16, The file_exists function currently performs a blocking std::path::Path::exists() call and lacks path validation; change file_exists to use Tokio's async try_exists (tokio::fs::try_exists) to avoid blocking the runtime and return a Result or propagate tokio errors, and add input validation/sanitization (e.g., restrict to an allowed base directory or reject absolute/relative traversal patterns) before calling try_exists to prevent attackers from probing arbitrary filesystem locations; update the function signature and callers accordingly (look for function file_exists and any invocations) so async error handling and validation are consistently applied.
+
+
+
+============================================================================
+File: src-tauri/src/commands/file_io.rs
+Line: 1 to 5
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/src/commands/file_io.rs around lines 1 - 5, The read_file async command uses blocking std::fs::read_to_string which will block the async runtime; change read_file to perform non-blocking I/O by either calling tokio::fs::read_to_string inside the async fn or by moving the blocking call into tokio::task::spawn_blocking and awaiting the JoinHandle; update the Result mapping to convert errors into the same error string format (e.g., map_err(|e| format!("ファイル読み込みエラー: {}", e))) while keeping the function signature pub async fn read_file(path: String) -> Result.
+
+
+
+============================================================================
+File: src-tauri/src/commands/file_io.rs
+Line: 7 to 11
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/src/commands/file_io.rs around lines 7 - 11, write_file uses blocking std::fs::write and accepts arbitrary paths (path traversal) which is unsafe; change it to use async non-blocking tokio::fs::write in the write_file async function and add path sanitization/anchoring: canonicalize the incoming path and ensure it resides under an expected base directory (e.g., a configured data_dir) to prevent traversal, rejecting writes outside that directory with an Err(String); preserve the existing error mapping format (e.g., format!("ファイル書き込みエラー: {}", e)) and keep the function signature write_file(path: String, content: String) -> Result.
+
+
+
+============================================================================
+File: src/components/Editor/SaveBar.tsx
+Line: 38 to 58
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Editor/SaveBar.tsx around lines 38 - 58, In SaveBar (the two  elements that call onSave and onRevert and use isDirty, btnBase, and theme), add type="button" to both buttons to prevent implicit form submission, and make the Revert button update its styling when disabled to match the Save button’s disabled/muted appearance (use theme.text.muted and theme.border.default or the same disabled colors you use for Save when isDirty is false) so the Revert button visually indicates disabled state consistently with the Apply/Save button.
+
+
+
+============================================================================
+File: src/components/SnippetList/SnippetItem.tsx
+Line: 17 to 34
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/SnippetList/SnippetItem.tsx around lines 17 - 34, The interactive div in SnippetItem should be made keyboard-accessible and remove direct DOM style mutation: add role="button" and tabIndex={0} to the div and implement an onKeyDown handler that calls the existing onClick when Enter or Space is pressed (ensure to prevent default for Space); replace the onMouseEnter/onMouseLeave handlers that mutate e.currentTarget.style with a React-managed hover state (use useState hover boolean) or CSS :hover and then apply backgroundColor based on selected || hover using the existing theme and category props so the visual hover/selected behavior remains consistent.
+
+
+
+============================================================================
+File: src/components/Settings/SettingsModal.tsx
+Line: 112 to 129
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Settings/SettingsModal.tsx around lines 112 - 129, handleSave currently wraps saveSettings and autostart changes in one try/catch causing partial failures to leave state inconsistent; refactor handleSave so you first capture the previous settings, then call TauriBridge.saveSettings(settings) in its own try block and immediately call onSettingsSaved(settings) and showToast("設定を保存しました","success"); perform the autostart change (TauriBridge.enableAutostart or disableAutostart) in a separate try/catch and if that autostart step fails attempt a rollback by re-saving the previous settings via TauriBridge.saveSettings(previousSettings) (and call onSettingsSaved(previousSettings) if rollback succeeds), and show an appropriate error/warning via showToast for the autostart failure or rollback failure; ensure handleSave references TauriBridge.saveSettings, TauriBridge.enableAutostart, TauriBridge.disableAutostart, onSettingsSaved, and showToast as described.
+
+
+
+============================================================================
+File: src/components/Settings/SettingsModal.tsx
+Line: 92 to 98
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Settings/SettingsModal.tsx around lines 92 - 98, When TauriBridge.getSettings() fails inside the effect, surface the error to the user instead of silently falling back: catch the error, call showToast with a clear message (including error.message) and ensure you still call setLoading(false); update the effect to include showToast in its dependency array or move error handling into an async function outside the effect so showToast can be referenced; keep setSettings(saved) on success and preserve setLoading(false) in both success and error paths.
+
+
+
+============================================================================
+File: src/App.tsx
+Line: 95 to 101
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/App.tsx around lines 95 - 101, handleCopy currently calls navigator.clipboard.writeText without checking availability; add a guard in the handleCopy useCallback (which depends on editReplace and showToast) to check that navigator.clipboard and navigator.clipboard.writeText exist before calling them, and if missing call showToast("コピーに失敗しました", "error") (or attempt a fallback) and return; also wrap the clipboard call in try/catch or keep the promise handlers to ensure any thrown TypeError is caught and reported via showToast.
+
+
+
+============================================================================
+File: src/lib/parser-yaml.ts
+Line: 66 to 69
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/parser-yaml.ts around lines 66 - 69, The regex that detects block scalars in parser-yaml.ts only matches "|" and "|-"; update the pattern used where replaceLine is matched (the const blockMatch = replaceLine.match(...)) so it also accepts the "+” chomping indicator (e.g. allow "-" or "+" after the pipe), keeping the same capture semantics so the existing blockMatch handling logic continues to work for clip, strip, and keep forms.
+
+
+
+============================================================================
+File: docs/03_development-workflow.md
+Line: 322 to 325
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/03_development-workflow.md around lines 322 - 325, The npm create command shown is split across lines and has odd spacing; replace it with a single logical command so users can copy-paste reliably — use the full command "npm create tauri-app@latest espanso-manager -- --template react-ts" (referenced as the Step 1 Tauri project creation command) and update the doc text to present it as one contiguous line and optionally add a short note that the double dash separates npm args from the template flag.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 129 to 136
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts around lines 129 - 136, The save handler currently validates using editTrigger.trim() but later stores the original untrimmed editTrigger; update the async save function in useSnippets.ts to trim editTrigger once up front (e.g., const trimmed = editTrigger.trim()) and use that trimmed value for validation and for storage/update calls (same approach as the select function) so saved values do not include leading/trailing whitespace; reference the async save handler, editTrigger, select, baseYmlPath and savePath when making the change.
+
+
+
+============================================================================
+File: docs/03_development-workflow.md
+Line: 257 to 275
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/03_development-workflow.md around lines 257 - 275, The example uses CommonJS require for createFileLogger and main.js; change it to ES6 module syntax by replacing the require call with an import of createFileLogger and update the example filename/comment to main.ts (or main.tsx) to match a TypeScript/Tauri+React project; keep the rest of the usage (vibeLogger variable, vibeLogger.info call and payload shape) unchanged and ensure the import style aligns with your bundler/tsconfig module settings.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 51 to 59
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts around lines 51 - 59, The variable holding the trigger value is not actually trimmed before storage: change the logic around editTrigger/trimmedTrigger so you compute trimmedTrigger = editTrigger.trim() and use that trimmedTrigger both for the emptiness check and for saving/updating snippets (references: editTrigger, trimmedTrigger, isDirtyRef, selectedIndexRef) to ensure stored triggers have leading/trailing whitespace removed and validation and storage are consistent.
+
+
+
+============================================================================
+File: docs/03_development-workflow.md
+Line: 247 to 255
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/03_development-workflow.md around lines 247 - 255, Remove or clearly mark the Python install block in the docs: update the installation section in docs/03_development-workflow.md by removing the "Python でのインストール / pip install vibelogger" snippet (the Python install block shown in the diff) and replace it with a single "インストール" subsection that states this is a Node.js/TypeScript (Tauri) project and instructs users to use npm (e.g., "npm install vibelogger"); if Python is required for any optional tooling, add a brief note specifying when and why Python would be needed instead of leaving the pip snippet present.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 221 to 234
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts around lines 221 - 234, In applyEdit, the code validates editTrigger with editTrigger.trim() but then writes the untrimmed value into state, causing inconsistency with other edit flows; update applyEdit so it uses a trimmedTrigger variable (e.g., const trimmed = editTrigger.trim()) for validation and when calling the state setters (setEditTrigger, setEditReplace or any snippet update inside applyEdit) and when updating the snippets array (identified by selectedIndex and snippets) so the stored trigger/replace are the trimmed values, matching the earlier edit path.
+
+
+
+Review completed ✔

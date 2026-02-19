@@ -1,4 +1,5 @@
 // スニペットリストアイテムコンポーネント
+import { useState } from "react";
 import type { Snippet } from "../../types/snippet";
 import { getCategory } from "../../lib/category";
 import { formatPreview } from "../../lib/ui-text";
@@ -12,26 +13,33 @@ interface Props {
 
 export function SnippetItem({ snippet, selected, onClick }: Props) {
   const category = getCategory(snippet.trigger);
+  const [hover, setHover] = useState(false);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick();
+    }
+  };
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       style={{
         display: "flex",
         alignItems: "flex-start",
         gap: 8,
         padding: "8px 12px",
         borderLeft: `3px solid ${selected ? category.color : "transparent"}`,
-        backgroundColor: selected ? theme.bg.selected : "transparent",
+        backgroundColor: selected ? theme.bg.selected : hover ? theme.bg.hover : "transparent",
         cursor: "pointer",
         borderBottom: `1px solid ${theme.border.default}`,
       }}
-      onMouseEnter={(e) => {
-        if (!selected) e.currentTarget.style.backgroundColor = theme.bg.hover;
-      }}
-      onMouseLeave={(e) => {
-        if (!selected) e.currentTarget.style.backgroundColor = "transparent";
-      }}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
     >
       {/* カテゴリアイコン */}
       <span

@@ -1,4 +1,5 @@
 // Trigger テキスト入力フィールド
+import { useId } from "react";
 import { theme } from "../../styles/theme";
 
 interface Props {
@@ -7,9 +8,11 @@ interface Props {
 }
 
 export function TriggerInput({ value, onChange }: Props) {
+  const inputId = useId();
   return (
     <div style={{ padding: "8px 16px" }}>
       <label
+        htmlFor={inputId}
         style={{
           display: "block",
           fontSize: 11,
@@ -20,6 +23,7 @@ export function TriggerInput({ value, onChange }: Props) {
         Trigger
       </label>
       <input
+        id={inputId}
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}

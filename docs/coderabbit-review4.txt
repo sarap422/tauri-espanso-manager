@@ -1,0 +1,152 @@
+Starting CodeRabbit review in plain text mode...
+
+Connecting to review service
+Setting up
+Analyzing
+Reviewing
+
+============================================================================
+File: src/components/Toast.tsx
+Line: 28
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Toast.tsx at line 28, The Toast component references an animation "fadeIn" (see animation: "fadeIn 0.15s ease-out") but no keyframes are defined; add a matching @keyframes fadeIn definition (or inject equivalent keyframes via CSS-in-JS or a  tag in the component) so the animation actually runs—implement the keyframes to animate opacity and vertical translation (e.g., from opacity:0, translateY(-8px) to opacity:1, translateY(0)) and ensure the rule is loaded globally or alongside the Toast component.
+
+
+
+============================================================================
+File: src-tauri/Cargo.toml
+Line: 5
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/Cargo.toml at line 5, Replace the placeholder value in the Cargo.toml authors field by updating the authors = [...] entry to contain real author name(s) and optionally email(s) (for example: "Your Name "); locate and edit the authors field (authors) in the manifest and replace the placeholder string with the correct author information.
+
+
+
+============================================================================
+File: src/components/Editor/ReplaceArea.tsx
+Line: 32 to 42
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Editor/ReplaceArea.tsx around lines 32 - 42, The label in ReplaceArea.tsx is not associated with the textarea; update the  to include an htmlFor attribute and add a matching id on the  (e.g., htmlFor="replace" and id="replace" or a unique generated id) so screen readers announce "Replace" when the textarea receives focus; modify the label and textarea elements (the ones currently rendering "Replace" and the following ) to use the same identifier.
+
+
+
+============================================================================
+File: src/components/SnippetList/CategoryChips.tsx
+Line: 64
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/SnippetList/CategoryChips.tsx at line 64, The code currently builds a transparent background by appending "22" to the color (used in CategoryChips when reading cat.color), which fails for 3-char hex, rgb(), hsl(), or named colors; replace that fragile concatenation with a safe approach: add a helper like createTransparentColor(color, alpha) used by CategoryChips that validates/normalizes the input (expand 3-char hex to 6-char, parse rgb()/hsl()/named colors) and returns a valid rgba() or use CSS color-mix fallback (e.g., color-mix(in srgb, color 14%, transparent) when supported) to produce the transparent value, and update CategoryChips to call this helper (or the color-mix expression) instead of using cat.color + "22".
+
+
+
+============================================================================
+File: src/lib/serializer-yaml.ts
+Line: 28 to 31
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/serializer-yaml.ts around lines 28 - 31, The loop that builds YAML lines uses content.split("\n") which leaves trailing '\r' when input uses Windows CRLF; before splitting normalize the line endings on the content variable (e.g., replace CRLF and lone CR with LF) so that the subsequent const lines = ... and the output accumulation (the output variable and the for-of loop over lines) do not include stray '\r' characters; update the code that computes lines (and any use of snippet.replace if present) to operate on the normalized string.
+
+
+
+============================================================================
+File: src/components/Header.tsx
+Line: 46 to 48
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Header.tsx around lines 46 - 48, The current pluralization check can fail if snippetCount is a string; coerce snippetCount to a number before comparing so "1" renders "snippet" not "snippets". Update the JSX that renders {snippetCount} {snippetCount === 1 ? "snippet" : "snippets"} to use a numeric comparison like Number(snippetCount) === 1 (or +snippetCount === 1) and keep the rest of the span rendering the same so singular/plural displays correctly; reference the snippetCount variable and the span rendering in Header component to locate the change.
+
+
+
+============================================================================
+File: src/lib/parser-yaml.ts
+Line: 58
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/parser-yaml.ts at line 58, The current replace-value regex is greedy and fails on escaped quotes (e.g., replace: "hello\"world"); update the pattern used to capture the double-quoted replace value (the code handling the replace field) to use an escape-aware token like (?:\\.|[^"\\]) instead of a simple . or greedy ".*" so it correctly matches sequences with escaped quotes; ensure the code that extracts the replace string (the parser handling the replace: "..." value) uses this updated regex and unescapes the captured content as needed.
+
+
+
+============================================================================
+File: src/App.tsx
+Line: 76 to 78
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/App.tsx around lines 76 - 78, The empty catch swallows all exceptions from the try around TauriBridge.getSettings() in App.tsx; change it to catch (err) and distinguish known "Tauri not available" cases from real failures (e.g., check a TauriBridge.isAvailable flag or inspect err.message), only ignore the known non-fatal case, and for any other error call console.error (or your app logger) with the error and context (e.g., "App: failed to get settings via TauriBridge") so unexpected failures are visible.
+
+
+
+============================================================================
+File: src/components/Settings/SettingsModal.tsx
+Line: 112 to 129
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Settings/SettingsModal.tsx around lines 112 - 129, handleSave currently saves settings first via TauriBridge.saveSettings then separately calls TauriBridge.enableAutostart()/disableAutostart, leaving persisted settings inconsistent if the autostart call fails; update handleSave to capture the previous settings, attempt the autostart change, and if the autostart toggle throws, roll back by re-saving the previous settings with TauriBridge.saveSettings(previousSettings) and call onSettingsSaved(previousSettings), then showToast with the error details; ensure errors from enableAutostart/disableAutostart are caught and logged so the rollback always runs and avoid leaving UI/state inconsistent.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 143
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md at line 143, Clarify the mismatch between the "自動保存" behavior and the exit confirmation: update the docs to state explicitly whether auto-save when switching snippets only updates in-memory state (requiring an explicit "Save to base.yml" action and thus still triggering the exit confirmation) or whether it persists changes immediately to base.yml (in which case the exit confirmation should be removed or limited to unsynced external changes); reference the "自動保存" row and the exit confirmation paragraph (mentions base.yml) and make the behavior consistent so readers know when the confirmation dialog appears and what "auto-save" actually persists.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 15
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md at line 15, Update the wording around base.yml and the Import/Export buttons to remove ambiguity: state that direct read/write of base.yml makes manual Import/Export unnecessary for normal operation, and clarify that the Import/Export buttons referenced in the "v1 Web compatibility" section are optional legacy compatibility features that can be omitted if direct file access works; specifically revise the sentence mentioning base.yml and the paragraph describing the manual Import/Export buttons (the v1 Web compatibility block) to explicitly mark them as optional legacy/compatibility features and note when they must be used.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 217 to 229
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 217 - 229, Update the error-handling docs to specify behavior when base.yml is modified externally: in section "4.3 エラーハンドリング" (the File read/write errors subsection), state that before any write the app should check the file modification time (mtime) of base.yml against the last-read mtime, and if it differs present the user with a toast/dialog warning and options to Reload, Overwrite (force save), or Merge (open merge tool), plus a clear fallthrough behavior if the user ignores the prompt; also document that writes should be aborted on conflict until the user makes a choice and record the conflict event in logs, and note that this is distinct from the planned "real-time monitoring" enhancement.
+
+
+
+Review completed ✔

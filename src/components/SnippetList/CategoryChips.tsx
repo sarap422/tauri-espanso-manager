@@ -40,6 +40,16 @@ export function CategoryChips({ selected, onSelect }: Props) {
   );
 }
 
+// 6桁hex を rgba に変換（任意のカラー形式に対応）
+function hexToRgba(hex: string, alpha: number): string {
+  const match = hex.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!match) return hex; // フォールバック: 元の色を返す
+  const r = parseInt(match[1]!, 16);
+  const g = parseInt(match[2]!, 16);
+  const b = parseInt(match[3]!, 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 function Chip({
   label,
   color,
@@ -61,7 +71,7 @@ function Chip({
         padding: "1px 7px",
         borderRadius: 3,
         border: `1px solid ${active ? color : theme.border.default}`,
-        backgroundColor: active ? color + "22" : "transparent",
+        backgroundColor: active ? hexToRgba(color, 0.13) : "transparent",
         color: active ? color : theme.text.muted,
         fontSize: 11,
         fontFamily: theme.font.mono,

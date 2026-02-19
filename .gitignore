@@ -42,8 +42,6 @@ base.yml.csv
 *credentials*
 *account*
 *access_key*
-*_id*
-*id_*
 
 
 # -----------------------------------------------------------------------------
@@ -85,10 +83,8 @@ dump.sql
 node_modules/
 .npmignore
 npm-debug.log*
-package-lock.json
 yarn-debug.log*
 yarn-error.log*
-yarn.lock
 __pycache__/
 *.pyc
 
@@ -150,19 +146,8 @@ deblog/
 deblogs/
 error_log
 
-# テストファイル
-*test/
-test*/
-test/
-*tests/
-tests*/
-tests/
-*test.js
-test*.js
-*jest.js
-jest*.js
+# テスト出力
 coverage/
-babel.config.js
 
 # レビューファイル
 *review.txt

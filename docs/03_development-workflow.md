@@ -236,7 +236,7 @@ TauriBridge の各関数に try/catch を統一で実装し、
 ## 🚀 Vibe Logger 統合システム
 
 ### Vibe Logger とは？
-- ライブラリ: `vibelogger`
+- ライブラリ: `vibelogger`（npm パッケージ、Node.js / TypeScript 専用）
 - GitHub: https://github.com/fladdict/vibe-logger
 - AIコーディングエージェント用の構造化ログシステム
 - ログからAIが自律的に状況を把握できる形式で出力
@@ -244,19 +244,14 @@ TauriBridge の各関数に try/catch を統一で実装し、
 
 ### インストールと初期化
 
-```
-# Python でのインストール
-pip install vibelogger
-```
-
-```
-# Node.js でのインストール
+```bash
+# インストール（Node.js / TypeScript プロジェクト用）
 npm install vibelogger
 ```
 
-```javascript
-// main.js の最上部
-const { createFileLogger } = require('vibelogger');
+```typescript
+// main.ts の最上部
+import { createFileLogger } from 'vibelogger';
 
 // プロジェクト用ロガーの作成
 const vibeLogger = createFileLogger('project-name');
@@ -269,8 +264,8 @@ vibeLogger.info('app_startup', 'App starting', {
     nodeVersion: process.version,
     port: 3000
   },
-    humanNote: 'アプリケーション起動時の環境情報',
-    aiTodo: 'パフォーマンス改善の提案があれば記録'
+  humanNote: 'アプリケーション起動時の環境情報',
+  aiTodo: 'パフォーマンス改善の提案があれば記録'
 });
 ```
 
@@ -320,8 +315,7 @@ vibeLogger.info('app_startup', 'App starting', {
 
 ```
 Step 1: Tauri プロジェクト生成
-  → npm create tauri-app@latest espanso-manager
-     -- --template react-ts
+  → npm create tauri-app@latest espanso-manager -- --template react-ts
   → src-tauri/tauri.conf.json でウィンドウサイズ・タイトルを設定
 
 Step 2: 依存関係の追加

@@ -1,5 +1,5 @@
 // Replace テキストエリア（Tab 入力対応）
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { theme } from "../../styles/theme";
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 }
 
 export function ReplaceArea({ value, onChange }: Props) {
+  const textareaId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -30,6 +31,7 @@ export function ReplaceArea({ value, onChange }: Props) {
   return (
     <div style={{ padding: "0 16px", flex: 1, display: "flex", flexDirection: "column" }}>
       <label
+        htmlFor={textareaId}
         style={{
           display: "block",
           fontSize: 11,
@@ -40,6 +42,7 @@ export function ReplaceArea({ value, onChange }: Props) {
         Replace
       </label>
       <textarea
+        id={textareaId}
         ref={textareaRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}

@@ -36,6 +36,7 @@ export function SaveBar({ isDirty, onSave, onRevert, onCopy, onDelete }: Props) 
     >
       <div style={{ display: "flex", gap: 8 }}>
         <button
+          type="button"
           style={{
             ...btnBase,
             backgroundColor: isDirty ? theme.accent.blue : "transparent",
@@ -49,7 +50,12 @@ export function SaveBar({ isDirty, onSave, onRevert, onCopy, onDelete }: Props) 
           {isDirty ? "● Apply" : "Apply"}
         </button>
         <button
-          style={{ ...btnBase, color: theme.text.secondary }}
+          type="button"
+          style={{
+            ...btnBase,
+            color: isDirty ? theme.text.secondary : theme.text.muted,
+            borderColor: isDirty ? theme.border.default : theme.border.default,
+          }}
           onClick={onRevert}
           disabled={!isDirty}
         >
@@ -57,6 +63,7 @@ export function SaveBar({ isDirty, onSave, onRevert, onCopy, onDelete }: Props) 
           Revert
         </button>
         <button
+          type="button"
           style={{ ...btnBase, color: theme.text.secondary }}
           onClick={onCopy}
         >
@@ -65,6 +72,7 @@ export function SaveBar({ isDirty, onSave, onRevert, onCopy, onDelete }: Props) 
         </button>
       </div>
       <button
+        type="button"
         style={{ ...btnBase, color: theme.accent.red, borderColor: theme.accent.red + "44" }}
         onClick={onDelete}
       >

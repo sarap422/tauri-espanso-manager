@@ -1,18 +1,24 @@
 #[tauri::command]
 pub async fn read_file(path: String) -> Result<String, String> {
-    std::fs::read_to_string(&path)
+    tokio::fs::read_to_string(&path)
+        .await
         .map_err(|e| format!("ファイル読み込みエラー: {}", e))
 }
 
 #[tauri::command]
 pub async fn write_file(path: String, content: String) -> Result<(), String> {
-    std::fs::write(&path, content.as_bytes())
+    tokio::fs::write(&path, content.as_bytes())
+        .await
         .map_err(|e| format!("ファイル書き込みエラー: {}", e))
 }
 
 #[tauri::command]
-pub async fn file_exists(path: String) -> bool {
-    std::path::Path::new(&path).exists()
+pub async fn file_exists(path: String) -> Result<bool, String> {
+    match tokio::fs::metadata(&path).await {
+        Ok(_) => Ok(true),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("ファイル存在確認エラー: {}", e)),
+    }
 }
 
 #[cfg(test)]
@@ -47,12 +53,12 @@ mod tests {
     #[tokio::test]
     async fn test_file_exists_true() {
         let tmp = tempfile::NamedTempFile::new().unwrap();
-        assert!(file_exists(tmp.path().to_str().unwrap().to_string()).await);
+        assert_eq!(file_exists(tmp.path().to_str().unwrap().to_string()).await.unwrap(), true);
     }
 
     #[tokio::test]
     async fn test_file_exists_false() {
-        assert!(!file_exists("/nonexistent/path.txt".to_string()).await);
+        assert_eq!(file_exists("/nonexistent/path.txt".to_string()).await.unwrap(), false);
     }
 
     #[tokio::test]

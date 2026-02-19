@@ -31,13 +31,14 @@ export function parseYaml(content: string): Snippet[] {
     const line = lines[i]!.replace(/\r$/, "");
 
     // `  - trigger:` 行を探す
-    const triggerMatch = line.match(/^\s*-\s+trigger:\s*"(.*)"\s*$/);
+    const triggerMatch = line.match(/^\s*-\s+trigger:\s*(["'])(.*)\1\s*$/);
     if (!triggerMatch) {
       i++;
       continue;
     }
 
-    const trigger = unescapeYamlString(triggerMatch[1]!);
+    const quote = triggerMatch[1]!;
+    const trigger = quote === '"' ? unescapeYamlString(triggerMatch[2]!) : triggerMatch[2]!;
     i++;
 
     // 次の replace: 行を探す
@@ -54,8 +55,8 @@ export function parseYaml(content: string): Snippet[] {
 
     const replaceLine = lines[i]!.replace(/\r$/, "");
 
-    // replace: "..." （ダブルクォート値）
-    const quotedMatch = replaceLine.match(/^\s*replace:\s*"(.*)"\s*$/);
+    // replace: "..." （ダブルクォート値、エスケープ引用符 \" に対応）
+    const quotedMatch = replaceLine.match(/^\s*replace:\s*"((?:[^"\\]|\\.)*)"\s*$/);
     if (quotedMatch) {
       const replace = unescapeYamlString(quotedMatch[1]!);
       snippets.push({ trigger, replace });
@@ -63,10 +64,10 @@ export function parseYaml(content: string): Snippet[] {
       continue;
     }
 
-    // replace: | または replace: |-（ブロックスカラー）
-    const blockMatch = replaceLine.match(/^\s*replace:\s*\|(-?)\s*$/);
+    // replace: |, |-, |+（ブロックスカラー）
+    const blockMatch = replaceLine.match(/^\s*replace:\s*\|([-+]?)\s*$/);
     if (blockMatch) {
-      const strip = blockMatch[1] === "-";
+      const chomp = blockMatch[1]; // "" = clip, "-" = strip, "+" = keep
       i++;
       const blockLines: string[] = [];
       let indent = -1;
@@ -106,14 +107,16 @@ export function parseYaml(content: string): Snippet[] {
         i++;
       }
 
-      // 末尾の空行を除去
-      while (blockLines.length > 0 && blockLines[blockLines.length - 1] === "") {
-        blockLines.pop();
+      // 末尾の空行を除去（keep モードでは保持）
+      if (chomp !== "+") {
+        while (blockLines.length > 0 && blockLines[blockLines.length - 1] === "") {
+          blockLines.pop();
+        }
       }
 
       let replace = blockLines.join("\n");
-      if (!strip) {
-        replace += "\n"; // | は末尾改行を含む
+      if (chomp !== "-") {
+        replace += "\n"; // | と |+ は末尾改行を含む
       }
 
       snippets.push({ trigger, replace });
@@ -152,6 +155,75 @@ function unescapeYamlString(s: string): string {
         case "t":
           result += "\t";
           break;
+        case "0":
+          result += "\0";
+          break;
+        case "a":
+          result += "\x07";
+          break;
+        case "b":
+          result += "\b";
+          break;
+        case "v":
+          result += "\v";
+          break;
+        case "f":
+          result += "\f";
+          break;
+        case "e":
+          result += "\x1B";
+          break;
+        case " ":
+          result += " ";
+          break;
+        case "/":
+          result += "/";
+          break;
+        case "N":
+          result += "\u0085";
+          break;
+        case "_":
+          result += "\u00A0";
+          break;
+        case "L":
+          result += "\u2028";
+          break;
+        case "P":
+          result += "\u2029";
+          break;
+        case "x": {
+          // \xNN — 2桁16進
+          const hex = s.substring(i + 2, i + 4);
+          if (hex.length === 2 && /^[0-9a-fA-F]{2}$/.test(hex)) {
+            result += String.fromCharCode(parseInt(hex, 16));
+            i += 4;
+            continue;
+          }
+          result += "\\" + next;
+          break;
+        }
+        case "u": {
+          // \uNNNN — 4桁16進
+          const hex = s.substring(i + 2, i + 6);
+          if (hex.length === 4 && /^[0-9a-fA-F]{4}$/.test(hex)) {
+            result += String.fromCharCode(parseInt(hex, 16));
+            i += 6;
+            continue;
+          }
+          result += "\\" + next;
+          break;
+        }
+        case "U": {
+          // \UNNNNNNNN — 8桁16進
+          const hex = s.substring(i + 2, i + 10);
+          if (hex.length === 8 && /^[0-9a-fA-F]{8}$/.test(hex)) {
+            result += String.fromCodePoint(parseInt(hex, 16));
+            i += 10;
+            continue;
+          }
+          result += "\\" + next;
+          break;
+        }
         default:
           result += "\\" + next;
           break;

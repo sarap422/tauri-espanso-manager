@@ -7,6 +7,26 @@ import { parseCsv } from "../lib/parser-csv";
 import { toYaml } from "../lib/serializer-yaml";
 import { toCsv } from "../lib/serializer-csv";
 
+// pending edits を適用したスニペット配列を返すヘルパー
+function withPendingEdits(
+  snippets: Snippet[],
+  selectedIndex: number,
+  editTrigger: string,
+  editReplace: string,
+): Snippet[] {
+  if (
+    selectedIndex >= 0 &&
+    selectedIndex < snippets.length &&
+    (editTrigger !== snippets[selectedIndex]!.trigger ||
+      editReplace !== snippets[selectedIndex]!.replace)
+  ) {
+    const updated = [...snippets];
+    updated[selectedIndex] = { trigger: editTrigger, replace: editReplace };
+    return updated;
+  }
+  return snippets;
+}
+
 interface UseSnippetsReturn {
   snippets: Snippet[];
   selectedIndex: number;
@@ -37,6 +57,8 @@ export function useSnippets(
   const [editTrigger, setEditTrigger] = useState("");
   const [editReplace, setEditReplace] = useState("");
   const isDirtyRef = useRef(false);
+  const selectedIndexRef = useRef(-1);
+  selectedIndexRef.current = selectedIndex;
 
   const isDirty =
     selectedIndex >= 0 &&
@@ -47,28 +69,35 @@ export function useSnippets(
   // スニペット選択
   const select = useCallback(
     (index: number) => {
+      const currentIdx = selectedIndexRef.current;
+
       // 未保存の変更がある場合は自動適用
-      if (isDirtyRef.current && selectedIndex >= 0 && selectedIndex < snippets.length) {
-        const trimmedTrigger = editTrigger;
-        if (!trimmedTrigger.trim()) {
+      if (isDirtyRef.current && currentIdx >= 0) {
+        if (!editTrigger.trim()) {
           showToast("trigger が空です", "warning");
           return;
         }
         setSnippets((prev) => {
+          if (currentIdx >= prev.length) return prev;
           const next = [...prev];
-          next[selectedIndex] = { trigger: trimmedTrigger, replace: editReplace };
+          next[currentIdx] = { trigger: editTrigger, replace: editReplace };
           return next;
         });
       }
 
       setSelectedIndex(index);
-      if (index >= 0 && index < snippets.length) {
-        setEditTrigger(snippets[index]!.trigger);
-        setEditReplace(snippets[index]!.replace);
-      }
+      selectedIndexRef.current = index;
+      // functional update で最新の snippets を参照
+      setSnippets((prev) => {
+        if (index >= 0 && index < prev.length) {
+          setEditTrigger(prev[index]!.trigger);
+          setEditReplace(prev[index]!.replace);
+        }
+        return prev;
+      });
       isDirtyRef.current = false;
     },
-    [selectedIndex, snippets, editTrigger, editReplace, showToast],
+    [editTrigger, editReplace, showToast],
   );
 
   // editTrigger/editReplace の変更を追跡
@@ -161,31 +190,33 @@ export function useSnippets(
     }
   }, [loadFromPath, showToast]);
 
-  // エクスポート YAML
+  // エクスポート YAML（pending edits を反映）
   const exportYaml = useCallback(async () => {
     try {
       const path = await TauriBridge.pickSavePath("snippets.yml");
       if (!path) return;
-      const content = toYaml(snippets);
+      const current = withPendingEdits(snippets, selectedIndex, editTrigger, editReplace);
+      const content = toYaml(current);
       await TauriBridge.writeFile(path, content);
       showToast("YAML エクスポート完了", "success");
     } catch (e) {
       showToast(`エクスポートエラー: ${e}`, "error");
     }
-  }, [snippets, showToast]);
+  }, [snippets, selectedIndex, editTrigger, editReplace, showToast]);
 
-  // エクスポート CSV
+  // エクスポート CSV（pending edits を反映）
   const exportCsv = useCallback(async () => {
     try {
       const path = await TauriBridge.pickSavePath("snippets.csv");
       if (!path) return;
-      const content = toCsv(snippets);
+      const current = withPendingEdits(snippets, selectedIndex, editTrigger, editReplace);
+      const content = toCsv(current);
       await TauriBridge.writeFile(path, content);
       showToast("CSV エクスポート完了", "success");
     } catch (e) {
       showToast(`エクスポートエラー: ${e}`, "error");
     }
-  }, [snippets, showToast]);
+  }, [snippets, selectedIndex, editTrigger, editReplace, showToast]);
 
   // 追加
   const add = useCallback(() => {
@@ -200,22 +231,24 @@ export function useSnippets(
 
   // 削除
   const remove = useCallback(() => {
-    if (selectedIndex < 0 || selectedIndex >= snippets.length) return;
-    setSnippets((prev) => prev.filter((_, i) => i !== selectedIndex));
-    const newIndex = Math.min(selectedIndex, snippets.length - 2);
-    setSelectedIndex(newIndex);
-    if (newIndex >= 0 && newIndex < snippets.length - 1) {
-      const target = snippets[newIndex === selectedIndex ? newIndex + 1 : newIndex];
-      if (target) {
-        setEditTrigger(target.trigger);
-        setEditReplace(target.replace);
+    const currentIdx = selectedIndexRef.current;
+    setSnippets((prev) => {
+      if (currentIdx < 0 || currentIdx >= prev.length) return prev;
+      const next = prev.filter((_, i) => i !== currentIdx);
+      const newIndex = Math.min(currentIdx, next.length - 1);
+      setSelectedIndex(newIndex);
+      selectedIndexRef.current = newIndex;
+      if (newIndex >= 0 && newIndex < next.length) {
+        setEditTrigger(next[newIndex]!.trigger);
+        setEditReplace(next[newIndex]!.replace);
+      } else {
+        setEditTrigger("");
+        setEditReplace("");
       }
-    } else {
-      setEditTrigger("");
-      setEditReplace("");
-    }
-    isDirtyRef.current = false;
-  }, [selectedIndex, snippets]);
+      isDirtyRef.current = false;
+      return next;
+    });
+  }, []);
 
   // 編集を適用
   const applyEdit = useCallback((): boolean => {

@@ -92,8 +92,8 @@ export function SettingsModal({ isOpen, onClose, onSettingsSaved, showToast }: P
       try {
         const saved = await TauriBridge.getSettings();
         setSettings(saved);
-      } catch {
-        // フォールバック
+      } catch (e) {
+        showToast(`設定の読み込みに失敗しました: ${e}`, "error");
       }
       setLoading(false);
     };
@@ -110,22 +110,29 @@ export function SettingsModal({ isOpen, onClose, onSettingsSaved, showToast }: P
 
   // 保存
   const handleSave = useCallback(async () => {
+    // 設定の保存
     try {
       await TauriBridge.saveSettings(settings);
+    } catch {
+      showToast("設定の保存に失敗しました", "error");
+      return;
+    }
 
-      // OS スタートアップ登録の更新
+    onSettingsSaved(settings);
+    showToast("設定を保存しました", "success");
+
+    // OS スタートアップ登録の更新（失敗しても設定保存は維持）
+    try {
       if (settings.autostartEnabled) {
         await TauriBridge.enableAutostart();
       } else {
         await TauriBridge.disableAutostart();
       }
-
-      onSettingsSaved(settings);
-      showToast("設定を保存しました", "success");
-      onClose();
     } catch {
-      showToast("設定の保存に失敗しました", "error");
+      showToast("スタートアップ登録の更新に失敗しました", "warning");
     }
+
+    onClose();
   }, [settings, onSettingsSaved, showToast, onClose]);
 
   // ESC キーで閉じる
