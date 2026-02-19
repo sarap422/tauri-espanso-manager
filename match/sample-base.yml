@@ -1,0 +1,1184 @@
+# espanso match file
+# Sample snippets for Espanso Manager
+# https://github.com/xxx/tool-espanso-manager
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+# ============================================================
+# Prefix Naming Convention:
+#
+#   &keyword;      HTML Entities / Symbols
+#   <keyword;      HTML Tags & Templates
+#   <?keyword;     PHP
+#   <?wp:keyword;  WordPress (PHP)
+#   :keyword;      CSS Properties          (Emmet-style)
+#   .keyword;      CSS Class Definitions
+#   @keyword;      CSS Media Queries / At-rules
+#   =keyword;      Inline CSS (style="...")
+#   $keyword;      JavaScript
+#   $ts:keyword;   TypeScript
+#   %keyword;      Bash / Terminal Commands
+#   #keyword;      Shell Script Syntax
+#   #!keyword;     Python
+#   #@keyword;     Markdown
+#
+# All triggers start with a SPACE to prevent accidental firing.
+# ============================================================
+
+matches:
+
+  # ----------------------------------------------------------
+  # Test
+  # ----------------------------------------------------------
+
+  - trigger: " :espanso;"
+    replace: "Hi there!"
+
+  - trigger: " test;"
+    replace: "Espanso is working!"
+
+
+  # ----------------------------------------------------------
+  # &  HTML Entities / Symbols
+  # ----------------------------------------------------------
+
+  - trigger: " &copy;"
+    replace: "©"
+
+  - trigger: " &reg;"
+    replace: "®"
+
+  - trigger: " &tm;"
+    replace: "™"
+
+  - trigger: " &deg;"
+    replace: "°"
+
+  - trigger: " &yen;"
+    replace: "¥"
+
+  - trigger: " &euro;"
+    replace: "€"
+
+  - trigger: " &iq;"
+    replace: "¿"
+
+  - trigger: " &mdash;"
+    replace: "—"
+
+  - trigger: " &ndash;"
+    replace: "–"
+
+  - trigger: " &laquo;"
+    replace: "«"
+
+  - trigger: " &raquo;"
+    replace: "»"
+
+  - trigger: " &check;"
+    replace: "✓"
+
+  - trigger: " &cross;"
+    replace: "✗"
+
+  - trigger: " &arrow-r;"
+    replace: "→"
+
+  - trigger: " &arrow-l;"
+    replace: "←"
+
+  - trigger: " &arrow-d;"
+    replace: "↓"
+
+  - trigger: " &arrow-u;"
+    replace: "↑"
+
+  - trigger: " &hellip;"
+    replace: "…"
+
+  - trigger: " &nbsp;"
+    replace: "&nbsp;"
+
+  - trigger: " &zwsp;"
+    replace: "​"
+
+
+  # ----------------------------------------------------------
+  # <  HTML Tags & Templates
+  # ----------------------------------------------------------
+
+  - trigger: " <p;"
+    replace: "<p></p>"
+
+  - trigger: " <a;"
+    replace: "<a href=\"\"></a>"
+
+  - trigger: " <a:mail;"
+    replace: "<a href=\"mailto:\"></a>"
+
+  - trigger: " <a:tel;"
+    replace: "<a href=\"tel:\"></a>"
+
+  - trigger: " <a:blank;"
+    replace: "<a href=\"\" target=\"_blank\" rel=\"noopener noreferrer\"></a>"
+
+  - trigger: " <img;"
+    replace: "<img src=\"\" alt=\"\" width=\"\" height=\"\" loading=\"lazy\" />"
+
+  - trigger: " <pic;"
+    replace: |
+      <picture>
+      	<source srcset="" type="image/webp" />
+      	<img src="" alt="" width="" height="" loading="lazy" />
+      </picture>
+
+  - trigger: " <video;"
+    replace: |
+      <video src="" width="" height="" controls playsinline>
+      	<p>Your browser does not support the video tag.</p>
+      </video>
+
+  - trigger: " <tbl;"
+    replace: |
+      <table>
+      	<thead>
+      		<tr>
+      			<th></th>
+      			<th></th>
+      			<th></th>
+      		</tr>
+      	</thead>
+      	<tbody>
+      		<tr>
+      			<td></td>
+      			<td></td>
+      			<td></td>
+      		</tr>
+      	</tbody>
+      </table>
+
+  - trigger: " <dl;"
+    replace: |
+      <dl>
+      	<dt></dt>
+      	<dd></dd>
+      </dl>
+
+  - trigger: " <fig;"
+    replace: |
+      <figure>
+      	<img src="" alt="" width="" height="" loading="lazy" />
+      	<figcaption></figcaption>
+      </figure>
+
+  - trigger: " <details;"
+    replace: |
+      <details>
+      	<summary></summary>
+      	<p></p>
+      </details>
+
+  - trigger: " <form;"
+    replace: |
+      <form action="" method="post">
+      	<label for=""></label>
+      	<input type="text" name="" id="" />
+      	<button type="submit">送信</button>
+      </form>
+
+  - trigger: " <input:text;"
+    replace: "<input type=\"text\" name=\"\" id=\"\" />"
+
+  - trigger: " <input:email;"
+    replace: "<input type=\"email\" name=\"\" id=\"\" />"
+
+  - trigger: " <input:tel;"
+    replace: "<input type=\"tel\" name=\"\" id=\"\" />"
+
+  - trigger: " <input:hidden;"
+    replace: "<input type=\"hidden\" name=\"\" value=\"\" />"
+
+  - trigger: " <textarea;"
+    replace: "<textarea name=\"\" id=\"\" cols=\"30\" rows=\"10\"></textarea>"
+
+  - trigger: " <select;"
+    replace: |
+      <select name="" id="">
+      	<option value="">選択してください</option>
+      	<option value=""></option>
+      </select>
+
+  - trigger: " <meta:vp;"
+    replace: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />"
+
+  - trigger: " <meta:utf;"
+    replace: "<meta charset=\"UTF-8\" />"
+
+  - trigger: " <link:css;"
+    replace: "<link rel=\"stylesheet\" href=\"style.css\" />"
+
+  - trigger: " <script:src;"
+    replace: "<script src=\"\"></script>"
+
+  - trigger: " <comment;"
+    replace: "<!-- -->"
+
+  - trigger: " <!;"
+    replace: |
+      <!DOCTYPE html>
+      <html lang="ja">
+      <head>
+      	<meta charset="UTF-8" />
+      	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      	<title>Document</title>
+      </head>
+      <body>
+
+      </body>
+      </html>
+
+
+  # ----------------------------------------------------------
+  # <?  PHP
+  # ----------------------------------------------------------
+
+  - trigger: " <?echo;"
+    replace: "<?php echo ; ?>"
+
+  - trigger: " <?var;"
+    replace: "<?php $var = ''; ?>"
+
+  - trigger: " <?if;"
+    replace: |
+      <?php if () : ?>
+
+      <?php endif; ?>
+
+  - trigger: " <?ifelse;"
+    replace: |
+      <?php if () : ?>
+
+      <?php else : ?>
+
+      <?php endif; ?>
+
+  - trigger: " <?for;"
+    replace: |
+      <?php for ($i = 0; $i < 10; $i++) : ?>
+
+      <?php endfor; ?>
+
+  - trigger: " <?foreach;"
+    replace: |
+      <?php foreach ($items as $item) : ?>
+
+      <?php endforeach; ?>
+
+  - trigger: " <?fn;"
+    replace: |
+      <?php
+      function func_name() {
+      	//
+      }
+      ?>
+
+  - trigger: " <?inc;"
+    replace: "<?php include ''; ?>"
+
+  - trigger: " <?req;"
+    replace: "<?php require_once ''; ?>"
+
+
+  # ----------------------------------------------------------
+  # <?wp:  WordPress
+  # ----------------------------------------------------------
+
+  - trigger: " <?wp:part;"
+    replace: "<?php get_template_part(''); ?>"
+
+  - trigger: " <?wp:header;"
+    replace: "<?php get_header(); ?>"
+
+  - trigger: " <?wp:footer;"
+    replace: "<?php get_footer(); ?>"
+
+  - trigger: " <?wp:sidebar;"
+    replace: "<?php get_sidebar(); ?>"
+
+  - trigger: " <?wp:loop;"
+    replace: |
+      <?php if (have_posts()) : ?>
+      	<?php while (have_posts()) : the_post(); ?>
+
+      	<?php endwhile; ?>
+      <?php endif; ?>
+
+  - trigger: " <?wp:title;"
+    replace: "<?php the_title(); ?>"
+
+  - trigger: " <?wp:content;"
+    replace: "<?php the_content(); ?>"
+
+  - trigger: " <?wp:excerpt;"
+    replace: "<?php the_excerpt(); ?>"
+
+  - trigger: " <?wp:thumb;"
+    replace: "<?php the_post_thumbnail('full'); ?>"
+
+  - trigger: " <?wp:permalink;"
+    replace: "<?php the_permalink(); ?>"
+
+  - trigger: " <?wp:url;"
+    replace: "<?php echo esc_url(home_url('/')); ?>"
+
+  - trigger: " <?wp:turl;"
+    replace: "<?php echo get_template_directory_uri(); ?>"
+
+  - trigger: " <?wp:enqueue;"
+    replace: |
+      <?php
+      function theme_enqueue_scripts() {
+      	wp_enqueue_style('theme-style', get_stylesheet_uri(), array(), '1.0.0');
+      	wp_enqueue_script('theme-script', get_template_directory_uri() . '/js/main.js', array(), '1.0.0', true);
+      }
+      add_action('wp_enqueue_scripts', 'theme_enqueue_scripts');
+      ?>
+
+
+  # ----------------------------------------------------------
+  # :  CSS Properties (Emmet-style abbreviations)
+  # ----------------------------------------------------------
+
+  # --- Display & Position ---
+
+  - trigger: " :d;"
+    replace: "display: block;"
+
+  - trigger: " :d:f;"
+    replace: "display: flex;"
+
+  - trigger: " :d:if;"
+    replace: "display: inline-flex;"
+
+  - trigger: " :d:g;"
+    replace: "display: grid;"
+
+  - trigger: " :d:ig;"
+    replace: "display: inline-grid;"
+
+  - trigger: " :d:ib;"
+    replace: "display: inline-block;"
+
+  - trigger: " :d:n;"
+    replace: "display: none;"
+
+  - trigger: " :pos;"
+    replace: "position: relative;"
+
+  - trigger: " :pos:a;"
+    replace: "position: absolute;"
+
+  - trigger: " :pos:f;"
+    replace: "position: fixed;"
+
+  - trigger: " :pos:s;"
+    replace: "position: sticky;"
+
+  - trigger: " :z;"
+    replace: "z-index: ;"
+
+  # --- Flex ---
+
+  - trigger: " :ai;"
+    replace: "align-items: center;"
+
+  - trigger: " :jc;"
+    replace: "justify-content: center;"
+
+  - trigger: " :jc:sb;"
+    replace: "justify-content: space-between;"
+
+  - trigger: " :jc:sa;"
+    replace: "justify-content: space-around;"
+
+  - trigger: " :fxd;"
+    replace: "flex-direction: column;"
+
+  - trigger: " :fxw;"
+    replace: "flex-wrap: wrap;"
+
+  - trigger: " :fx:center;"
+    replace: |
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+  - trigger: " :gap;"
+    replace: "gap: 1rem;"
+
+  # --- Grid ---
+
+  - trigger: " :gtc;"
+    replace: "grid-template-columns: repeat(3, 1fr);"
+
+  - trigger: " :gtr;"
+    replace: "grid-template-rows: ;"
+
+  # --- Margin & Padding ---
+
+  - trigger: " :m;"
+    replace: "margin: ;"
+
+  - trigger: " :m:a;"
+    replace: "margin: auto;"
+
+  - trigger: " :mt;"
+    replace: "margin-top: ;"
+
+  - trigger: " :mr;"
+    replace: "margin-right: ;"
+
+  - trigger: " :mb;"
+    replace: "margin-bottom: ;"
+
+  - trigger: " :ml;"
+    replace: "margin-left: ;"
+
+  - trigger: " :mx;"
+    replace: "margin-inline: ;"
+
+  - trigger: " :my;"
+    replace: "margin-block: ;"
+
+  - trigger: " :p;"
+    replace: "padding: 1rem;"
+
+  - trigger: " :pt;"
+    replace: "padding-top: ;"
+
+  - trigger: " :pr;"
+    replace: "padding-right: ;"
+
+  - trigger: " :pb;"
+    replace: "padding-bottom: ;"
+
+  - trigger: " :pl;"
+    replace: "padding-left: ;"
+
+  - trigger: " :px;"
+    replace: "padding-inline: ;"
+
+  - trigger: " :py;"
+    replace: "padding-block: ;"
+
+  # --- Width & Height ---
+
+  - trigger: " :w;"
+    replace: "width: ;"
+
+  - trigger: " :w:100;"
+    replace: "width: 100%;"
+
+  - trigger: " :h;"
+    replace: "height: ;"
+
+  - trigger: " :h:100;"
+    replace: "height: 100%;"
+
+  - trigger: " :maw;"
+    replace: "max-width: ;"
+
+  - trigger: " :miw;"
+    replace: "min-width: ;"
+
+  - trigger: " :mah;"
+    replace: "max-height: ;"
+
+  - trigger: " :mih;"
+    replace: "min-height: ;"
+
+  - trigger: " :aratio;"
+    replace: "/* width / height */\n  aspect-ratio: 16 / 9;"
+
+  # --- Font & Text ---
+
+  - trigger: " :fz;"
+    replace: "font-size: ;"
+
+  - trigger: " :fw;"
+    replace: "font-weight: ;"
+
+  - trigger: " :fw:b;"
+    replace: "font-weight: bold;"
+
+  - trigger: " :ff;"
+    replace: "font-family: ;"
+
+  - trigger: " :ta;"
+    replace: "text-align: left;"
+
+  - trigger: " :ta:c;"
+    replace: "text-align: center;"
+
+  - trigger: " :ta:r;"
+    replace: "text-align: right;"
+
+  - trigger: " :td;"
+    replace: "text-decoration: none;"
+
+  - trigger: " :td:u;"
+    replace: "text-decoration: underline;"
+
+  - trigger: " :tt;"
+    replace: "text-transform: uppercase;"
+
+  - trigger: " :lh;"
+    replace: "line-height: 1.7;"
+
+  - trigger: " :lts;"
+    replace: "letter-spacing: 0.05em;"
+
+  - trigger: " :whs;"
+    replace: "white-space: nowrap;"
+
+  - trigger: " :tov;"
+    replace: |
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+  - trigger: " :c;"
+    replace: "color: ;"
+
+  # --- Background ---
+
+  - trigger: " :bg;"
+    replace: "background: ;"
+
+  - trigger: " :bgc;"
+    replace: "background-color: ;"
+
+  - trigger: " :bgi;"
+    replace: "background-image: url('');"
+
+  - trigger: " :bgsz;"
+    replace: "background-size: cover;"
+
+  - trigger: " :bgp;"
+    replace: "background-position: center;"
+
+  # --- Border ---
+
+  - trigger: " :bd;"
+    replace: "border: 1px solid ;"
+
+  - trigger: " :bd:n;"
+    replace: "border: none;"
+
+  - trigger: " :bdc;"
+    replace: "border-color: ;"
+
+  - trigger: " :bdrs;"
+    replace: "border-radius: 0.25em;"
+
+  - trigger: " :bdrs:50;"
+    replace: "border-radius: 50%;"
+
+  - trigger: " :bdcl;"
+    replace: "border-collapse: collapse;"
+
+  # --- Box ---
+
+  - trigger: " :bxz;"
+    replace: "box-sizing: border-box;"
+
+  - trigger: " :bxsh;"
+    replace: "box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);"
+
+  - trigger: " :bxsh:n;"
+    replace: "box-shadow: none;"
+
+  # --- Overflow ---
+
+  - trigger: " :ov;"
+    replace: "overflow: hidden;"
+
+  - trigger: " :ov:a;"
+    replace: "overflow: auto;"
+
+  - trigger: " :ov:s;"
+    replace: "overflow: scroll;"
+
+  # --- Opacity & Visibility ---
+
+  - trigger: " :op;"
+    replace: "opacity: ;"
+
+  - trigger: " :v:h;"
+    replace: "visibility: hidden;"
+
+  # --- Transition & Animation ---
+
+  - trigger: " :trs;"
+    replace: "transition: all 0.3s ease;"
+
+  - trigger: " :trf;"
+    replace: "transform: ;"
+
+  - trigger: " :anim;"
+    replace: "animation: name 0.3s ease forwards;"
+
+  # --- Cursor ---
+
+  - trigger: " :cur;"
+    replace: "cursor: pointer;"
+
+  # --- Other ---
+
+  - trigger: " :cnt;"
+    replace: "content: '';"
+
+  - trigger: " :ol:n;"
+    replace: "outline: none;"
+
+  - trigger: " :rsz;"
+    replace: "resize: none;"
+
+  - trigger: " :us;"
+    replace: "user-select: none;"
+
+  - trigger: " :pe:n;"
+    replace: "pointer-events: none;"
+
+
+  # ----------------------------------------------------------
+  # .  CSS Class Definitions
+  # ----------------------------------------------------------
+
+  - trigger: " .grid;"
+    replace: |
+      .grid {
+      	display: grid;
+      	grid-template-columns: repeat(3, 1fr);
+      	gap: 1rem;
+      }
+
+  - trigger: " .flex;"
+    replace: |
+      .flex {
+      	display: flex;
+      	align-items: center;
+      	gap: 1rem;
+      }
+
+  - trigger: " .center;"
+    replace: |
+      .center {
+      	display: flex;
+      	justify-content: center;
+      	align-items: center;
+      }
+
+  - trigger: " .sr-only;"
+    replace: |
+      .sr-only {
+      	position: absolute;
+      	width: 1px;
+      	height: 1px;
+      	padding: 0;
+      	margin: -1px;
+      	overflow: hidden;
+      	clip: rect(0, 0, 0, 0);
+      	white-space: nowrap;
+      	border: 0;
+      }
+
+  - trigger: " .clearfix;"
+    replace: |
+      .clearfix::after {
+      	content: '';
+      	display: block;
+      	clear: both;
+      }
+
+  - trigger: " .truncate;"
+    replace: |
+      .truncate {
+      	overflow: hidden;
+      	text-overflow: ellipsis;
+      	white-space: nowrap;
+      }
+
+  - trigger: " .line-clamp;"
+    replace: |
+      .line-clamp {
+      	display: -webkit-box;
+      	-webkit-box-orient: vertical;
+      	-webkit-line-clamp: 3;
+      	overflow: hidden;
+      }
+
+
+  # ----------------------------------------------------------
+  # @  CSS Media Queries / At-rules
+  # ----------------------------------------------------------
+
+  - trigger: " @sp;"
+    replace: |
+      @media screen and (max-width: 743px) {
+
+      }
+
+  - trigger: " @pc;"
+    replace: |
+      @media print, screen and (min-width: 744px) {
+
+      }
+
+  - trigger: " @dark;"
+    replace: |
+      @media (prefers-color-scheme: dark) {
+
+      }
+
+  - trigger: " @motion;"
+    replace: |
+      @media (prefers-reduced-motion: reduce) {
+
+      }
+
+  - trigger: " @print;"
+    replace: |
+      @media print {
+
+      }
+
+  - trigger: " @hover;"
+    replace: |
+      @media (hover: hover) {
+
+      }
+
+  - trigger: " @font;"
+    replace: |
+      @font-face {
+      	font-family: '';
+      	src: url('') format('woff2');
+      	font-weight: 400;
+      	font-style: normal;
+      	font-display: swap;
+      }
+
+  - trigger: " @kf;"
+    replace: |
+      @keyframes name {
+      	from {  }
+      	to {  }
+      }
+
+  - trigger: " @layer;"
+    replace: |
+      @layer base, components, utilities;
+
+  - trigger: " @import;"
+    replace: "@import url('');"
+
+
+  # ----------------------------------------------------------
+  # =  Inline CSS
+  # ----------------------------------------------------------
+
+  - trigger: " =ml;"
+    replace: "style=\"margin-left: 1rem;\""
+
+  - trigger: " =mt;"
+    replace: "style=\"margin-top: 1rem;\""
+
+  - trigger: " =mb;"
+    replace: "style=\"margin-bottom: 1rem;\""
+
+  - trigger: " =center;"
+    replace: "style=\"text-align: center;\""
+
+  - trigger: " =hide;"
+    replace: "style=\"display: none;\""
+
+  - trigger: " =color;"
+    replace: "style=\"color: ;\""
+
+  - trigger: " =bg;"
+    replace: "style=\"background-color: ;\""
+
+  - trigger: " =fw;"
+    replace: "style=\"font-weight: bold;\""
+
+  - trigger: " =fz;"
+    replace: "style=\"font-size: ;\""
+
+  - trigger: " =w100;"
+    replace: "style=\"width: 100%;\""
+
+
+  # ----------------------------------------------------------
+  # $  JavaScript
+  # ----------------------------------------------------------
+
+  - trigger: " $fn;"
+    replace: |
+      (function () {
+      	'use strict';
+
+      })();
+
+  - trigger: " $arrow;"
+    replace: "const func = () => {\n\t\n};"
+
+  - trigger: " $qs;"
+    replace: "document.querySelector('');"
+
+  - trigger: " $qsa;"
+    replace: "document.querySelectorAll('');"
+
+  - trigger: " $gel;"
+    replace: "document.getElementById('');"
+
+  - trigger: " $ael;"
+    replace: |
+      document.addEventListener('DOMContentLoaded', () => {
+
+      });
+
+  - trigger: " $click;"
+    replace: |
+      element.addEventListener('click', (e) => {
+
+      });
+
+  - trigger: " $fetch;"
+    replace: |
+      fetch('')
+      	.then((res) => res.json())
+      	.then((data) => {
+      		console.log(data);
+      	})
+      	.catch((err) => {
+      		console.error(err);
+      	});
+
+  - trigger: " $async;"
+    replace: |
+      const fetchData = async () => {
+      	try {
+      		const res = await fetch('');
+      		const data = await res.json();
+      		return data;
+      	} catch (err) {
+      		console.error(err);
+      	}
+      };
+
+  - trigger: " $log;"
+    replace: "console.log();"
+
+  - trigger: " $map;"
+    replace: ".map((item) => {\n\treturn item;\n});"
+
+  - trigger: " $filter;"
+    replace: ".filter((item) => {\n\treturn item;\n});"
+
+  - trigger: " $reduce;"
+    replace: ".reduce((acc, cur) => {\n\treturn acc;\n}, 0);"
+
+  - trigger: " $timer;"
+    replace: |
+      setTimeout(() => {
+
+      }, 1000);
+
+  - trigger: " $interval;"
+    replace: |
+      const id = setInterval(() => {
+
+      }, 1000);
+      // clearInterval(id);
+
+  - trigger: " $class:add;"
+    replace: "element.classList.add('');"
+
+  - trigger: " $class:rm;"
+    replace: "element.classList.remove('');"
+
+  - trigger: " $class:toggle;"
+    replace: "element.classList.toggle('');"
+
+  - trigger: " $storage:get;"
+    replace: "JSON.parse(localStorage.getItem(''));"
+
+  - trigger: " $storage:set;"
+    replace: "localStorage.setItem('', JSON.stringify());"
+
+
+  # ----------------------------------------------------------
+  # $ts:  TypeScript
+  # ----------------------------------------------------------
+
+  - trigger: " $ts:interface;"
+    replace: |
+      interface MyInterface {
+      	id: number;
+      	name: string;
+      }
+
+  - trigger: " $ts:type;"
+    replace: |
+      type MyType = {
+      	id: number;
+      	name: string;
+      };
+
+  - trigger: " $ts:enum;"
+    replace: |
+      const Status = {
+      	Active: 'active',
+      	Inactive: 'inactive',
+      } as const;
+      type Status = typeof Status[keyof typeof Status];
+
+  - trigger: " $ts:generic;"
+    replace: "function identity<T>(arg: T): T {\n\treturn arg;\n}"
+
+  - trigger: " $ts:guard;"
+    replace: |
+      function isString(value: unknown): value is string {
+      	return typeof value === 'string';
+      }
+
+
+  # ----------------------------------------------------------
+  # %  Bash / Terminal Commands
+  # ----------------------------------------------------------
+
+  - trigger: " %run;"
+    replace: "npm run "
+
+  - trigger: " %dev;"
+    replace: "npm run dev"
+
+  - trigger: " %build;"
+    replace: "npm run build"
+
+  - trigger: " %test;"
+    replace: "npm run test"
+
+  - trigger: " %inst;"
+    replace: "npm install "
+
+  - trigger: " %instd;"
+    replace: "npm install -D "
+
+  - trigger: " %gst;"
+    replace: "git status"
+
+  - trigger: " %gadd;"
+    replace: "git add ."
+
+  - trigger: " %gcm;"
+    replace: "git commit -m \"\""
+
+  - trigger: " %gpush;"
+    replace: "git push origin main"
+
+  - trigger: " %gpull;"
+    replace: "git pull origin main"
+
+  - trigger: " %glog;"
+    replace: "git log --oneline -20"
+
+  - trigger: " %gbranch;"
+    replace: "git checkout -b "
+
+  - trigger: " %gdiff;"
+    replace: "git diff --stat"
+
+  - trigger: " %greset;"
+    replace: "git reset --soft HEAD~1"
+
+  - trigger: " %chmod;"
+    replace: "chmod 755 "
+
+  - trigger: " %tar;"
+    replace: "tar -czf archive.tar.gz "
+
+  - trigger: " %find;"
+    replace: "find . -name \"\" -type f"
+
+  - trigger: " %grep;"
+    replace: "grep -rn \"\" ."
+
+
+  # ----------------------------------------------------------
+  # #  Shell Script Syntax
+  # ----------------------------------------------------------
+
+  - trigger: " #shebang;"
+    replace: "#!/bin/bash"
+
+  - trigger: " #for;"
+    replace: |
+      for i in "${array[@]}"; do
+      	echo "$i"
+      done
+
+  - trigger: " #while;"
+    replace: |
+      while read -r line; do
+      	echo "$line"
+      done < "$file"
+
+  - trigger: " #if;"
+    replace: |
+      if [ "$var" = "value" ]; then
+      	echo "match"
+      fi
+
+  - trigger: " #ifelse;"
+    replace: |
+      if [ "$var" = "value" ]; then
+      	echo "match"
+      else
+      	echo "no match"
+      fi
+
+  - trigger: " #case;"
+    replace: |
+      case "$var" in
+      	start)
+      		echo "starting"
+      		;;
+      	stop)
+      		echo "stopping"
+      		;;
+      	*)
+      		echo "unknown"
+      		;;
+      esac
+
+  - trigger: " #fn;"
+    replace: |
+      func_name() {
+      	local arg="$1"
+      	echo "$arg"
+      }
+
+  - trigger: " #read;"
+    replace: |
+      read -rp "Enter value: " input
+      echo "$input"
+
+
+  # ----------------------------------------------------------
+  # #!  Python
+  # ----------------------------------------------------------
+
+  - trigger: " #!def;"
+    replace: |
+      def greet(name: str) -> str:
+          return f"Hello, {name}!"
+
+  - trigger: " #!class;"
+    replace: |
+      class MyClass:
+          def __init__(self, name: str) -> None:
+              self.name = name
+
+          def __repr__(self) -> str:
+              return f"MyClass(name={self.name!r})"
+
+  - trigger: " #!main;"
+    replace: |
+      if __name__ == "__main__":
+          main()
+
+  - trigger: " #!for;"
+    replace: |
+      for i, item in enumerate(items):
+          print(f"{i}: {item}")
+
+  - trigger: " #!with;"
+    replace: |
+      with open("file.txt", "r", encoding="utf-8") as f:
+          content = f.read()
+
+  - trigger: " #!try;"
+    replace: |
+      try:
+          pass
+      except Exception as e:
+          print(f"Error: {e}")
+
+  - trigger: " #!list;"
+    replace: "result = [x for x in items if x > 0]"
+
+  - trigger: " #!dict;"
+    replace: "result = {k: v for k, v in items.items()}"
+
+  - trigger: " #!lambda;"
+    replace: "func = lambda x: x * 2"
+
+  - trigger: " #!req;"
+    replace: |
+      import requests
+
+      res = requests.get("")
+      data = res.json()
+
+
+  # ----------------------------------------------------------
+  # #@  Markdown
+  # ----------------------------------------------------------
+
+  - trigger: " #@tbl;"
+    replace: |
+      | col1 | col2 | col3 |
+      | ---- | ---- | ---- |
+      |      |      |      |
+
+  - trigger: " #@link;"
+    replace: "[text](url)"
+
+  - trigger: " #@img;"
+    replace: "![alt](url)"
+
+  - trigger: " #@code;"
+    replace: |
+      ```
+      code
+      ```
+
+  - trigger: " #@details;"
+    replace: |
+      <details>
+      <summary>title</summary>
+
+      content
+
+      </details>
+
+  - trigger: " #@badge;"
+    replace: "![badge](https://img.shields.io/badge/-text-blue)"
+
+  - trigger: " #@task;"
+    replace: |
+      - [ ] task 1
+      - [ ] task 2
+      - [ ] task 3
+
+  - trigger: " #@note;"
+    replace: |
+      > [!NOTE]
+      > content
+
+  - trigger: " #@warn;"
+    replace: |
+      > [!WARNING]
+      > content
