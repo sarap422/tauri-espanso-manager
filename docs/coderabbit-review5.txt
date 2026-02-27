@@ -1,0 +1,176 @@
+Starting CodeRabbit review in plain text mode...
+
+Connecting to review service
+Setting up
+Analyzing
+Reviewing
+
+============================================================================
+File: index.html
+Line: 2
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @index.html at line 2, The document root currently sets  which declares Japanese; update the lang attribute on the  element to the appropriate target language (e.g., change lang="ja" to lang="en" if English is primary) so screen readers, spellcheck, and indexing match the app's audience; locate the  tag in index.html and adjust its lang value accordingly.
+
+
+
+============================================================================
+File: src/components/SnippetList/SnippetItem.tsx
+Line: 46
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/SnippetList/SnippetItem.tsx at line 46, The inline style that builds a translucent background by doing category.color + "22" assumes category.color is a 6-digit hex string; update the code that sets the style (the style object in SnippetItem.tsx where category.color is used) to correctly handle non-hex colors: implement a small helper (e.g., withAlpha(color, alphaHex)) or use a color library (e.g., tinycolor2) to detect the input format and return a color string with the requested alpha (for hex -> append alpha nibble, for rgb/rgba -> use rgba() with alpha, for hsl -> use hsla(), and for named colors -> convert to an rgba/hex first), and use that helper in place of category.color + "22". Ensure the helper is referenced where the style background uses category.color so all color formats are handled safely.
+
+
+
+============================================================================
+File: src/lib/ui-text.ts
+Line: 21 to 24
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/ui-text.ts around lines 21 - 24, countStats currently returns lines: 1 for an empty string and counts CR characters from CRLF endings; update the countStats function to handle the empty-string edge case explicitly (return lines: 0, chars: 0 when text === "") and normalize Windows line endings before counting (e.g., replace CRLF or all '\r' with '\n') so that lines = text.split("\n").length reflects actual line breaks and chars uses the normalized string length; adjust references to the countStats function accordingly.
+
+
+
+============================================================================
+File: docs/coderabbit-review2.txt
+Line: 1 to 201
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/coderabbit-review2.txt around lines 1 - 201, The committed file docs/coderabbit-review2.txt contains automated review output that should not be stored verbatim in source—either remove it from the repo and add a gitignore rule for docs/coderabbit-review.txt, or convert the findings into actionable tracked items (e.g., create GitHub issues or a structured Markdown checklist). Specifically, delete the file or move its contents into a machine-readable/maintainable format, add docs/coderabbit-review.txt to .gitignore if you want transient artifacts ignored, and for each finding (referenced in the file by entries like "src-tauri/src/commands/file_io.rs: read_file, file_exists, write_file", "src/components/Editor/SaveBar.tsx: SaveBar", "src/components/SnippetList/SnippetItem.tsx: SnippetItem", "src/components/Settings/SettingsModal.tsx: handleSave/getSettings", "src/App.tsx: handleCopy", "src/lib/parser-yaml.ts: blockMatch regex", "src/hooks/useSnippets.ts: save/applyEdit/trimmedTrigger", and docs/03_development-workflow.md edits) create corresponding GitHub issues with labels, prioritized severity, and assign owners so the fixes are tracked and not left as stale text in the repo.
+
+
+
+============================================================================
+File: src/components/Header.tsx
+Line: 76 to 78
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Header.tsx around lines 76 - 78, The Settings icon-only button in the Header component is missing an accessible name; update the button element that uses btnStyle and onOpenSettings (the Settings button) to include an appropriate aria-label attribute (e.g., aria-label="Settings" or aria-label="Open settings") so screen readers can identify it; add the attribute directly on the  that renders  within the Header component.
+
+
+
+============================================================================
+File: README.md
+Line: 35 to 36
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @README.md around lines 35 - 36, Replace the placeholder and incorrect repo name in the README installation steps: update the git clone line to use the correct repository "sarap422/tauri-espanso-manager.git" instead of "your-username/tool-espanso-manager.git" and ensure the subsequent cd command matches the actual repo directory name "tauri-espanso-manager" (update the lines containing the git clone and cd commands).
+
+
+
+============================================================================
+File: docs/coderabbit-review4.txt
+Line: 1 to 153
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/coderabbit-review4.txt around lines 1 - 153, The Toast component references animation: "fadeIn 0.15s ease-out" but no corresponding keyframes are defined; add a matching @keyframes fadeIn rule (or inject equivalent keyframes via CSS-in-JS inside the Toast component) that animates from opacity: 0 and transform: translateY(-8px) to opacity: 1 and transform: translateY(0), and ensure this CSS is loaded where the Toast component (Toast) is rendered (either in the global stylesheet or exported alongside the Toast component) so the animation actually runs.
+
+
+
+============================================================================
+File: src/lib/parser-csv.ts
+Line: 28 to 32
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/parser-csv.ts around lines 28 - 32, The parsing is inconsistent: trigger is only processed with stripQuotes(triggerRaw) while replace runs stripQuotes then unescapeCsvValue, so if triggers can contain escape sequences (e.g., "\t" or "\\") they won't be handled; update the code to apply the same unescapeCsvValue call to the trigger as you do for replace (i.e., call unescapeCsvValue(stripQuotes(triggerRaw)) for the variable named trigger) or, if triggers must remain raw, add a clear comment explaining why and ensure stripQuotes and unescapeCsvValue usage is symmetric; refer to triggerRaw, replaceRaw, stripQuotes, unescapeCsvValue, trigger and replace when making the change.
+
+
+
+============================================================================
+File: docs/coderabbit-review4.txt
+Line: 1 to 7
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/coderabbit-review4.txt around lines 1 - 7, Add a metadata header to this plain-text review file: insert a clearly labeled "Metadata" section at the top containing review_date (or ISO timestamp) and tool_version, baseline_commit_sha or PR number, total_issues with a severity breakdown, update_instructions describing how to mark issues resolved, and a link to the related epic/milestone; ensure the header is human-readable and placed before the existing log lines ("Starting CodeRabbit review...") so consumers can parse scope and lifecycle easily.
+
+
+
+============================================================================
+File: src/lib/tauri-bridge.ts
+Line: 109 to 118
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/lib/tauri-bridge.ts around lines 109 - 118, saveSettings currently lacks the try/catch wrapper used by getSettings and may throw if load or save fails; wrap the entire body of saveSettings (including the isTauri() guard and the dynamic import of "@tauri-apps/plugin-store" and the call to load(..., { defaults: STORE_DEFAULTS, autoSave: true })) in a try/catch, mirror getSettings' error handling (log the error via your logger or console and fail gracefully), and decide whether to remove the explicit store.save() call since autoSave: true makes it redundant—either remove the explicit store.save() or add a comment justifying why you keep it.
+
+
+
+============================================================================
+File: match/sample-base.yml
+Line: 3
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @match/sample-base.yml at line 3, Update the placeholder GitHub URL by replacing the repository owner placeholder "xxx" in the URL string "https://github.com/xxx/tauri-espanso-manager" with the actual owner/organization name (e.g., "sarap422") so the link resolves correctly; locate the URL line in match/sample-base.yml and update the owner segment only, preserving the rest of the URL.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 165 to 188
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts around lines 165 - 188, The exportYaml/exportCsv paths currently serialize the snippets state without applying any pending in-memory edit indicated by editTrigger/editReplace, so replicate the pending-edit application from saveToPath before serialization: inside exportYaml and exportCsv compute the same updated "current" array by copying snippets, checking editTrigger and editReplace (and selectedIndex if used) and applying the replacement or insertion logic, then call setSnippets(current) and clear isDirtyRef.current before converting current to YAML/CSV and writing/downloading; reference the existing saveToPath logic (the block that builds "current", calls setSnippets(current) and sets isDirtyRef.current = false) to implement identical behavior.
+
+
+
+============================================================================
+File: src/components/Settings/SettingsModal.tsx
+Line: 112 to 129
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Settings/SettingsModal.tsx around lines 112 - 129, handleSave currently persists settings via TauriBridge.saveSettings then attempts OS autostart changes without handling failures, which can leave persisted settings out-of-sync; wrap the autostart block (calls to TauriBridge.enableAutostart / TauriBridge.disableAutostart) in its own try/catch so failures are caught separately, call showToast with a clear, specific error message (including the caught error) when autostart fails, and optionally call TauriBridge.saveSettings to rollback to the previous autostart setting or call onSettingsSaved with the previous settings if you choose to revert; ensure handleSave still returns after showing the autostart error or proceeds based on your chosen rollback behavior.
+
+
+
+============================================================================
+File: docs/02_architecture.md
+Line: 170 to 176
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/02_architecture.md around lines 170 - 176, The comment in the pick_file function references the old Tauri 1.x API (tauri::api::dialog::FileDialogBuilder); update it to reflect Tauri 2.x's plugin-based dialog system and either implement the picker using the Rust plugin API (tauri-plugin-dialog) or have the frontend call the @tauri-apps/plugin-dialog and pass the result into pick_file. Specifically, edit the comment in pub async fn pick_file(...) to mention Tauri 2.x plugin dialogs (tauri-plugin-dialog / plugin::Dialog) and change implementation to use the plugin API or accept the file path from the frontend invocation instead of relying on FileDialogBuilder.
+
+
+
+Review completed ✔

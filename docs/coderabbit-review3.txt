@@ -1,0 +1,224 @@
+Starting CodeRabbit review in plain text mode...
+
+Connecting to review service
+Setting up
+Analyzing
+Reviewing
+
+============================================================================
+File: src-tauri/Cargo.toml
+Line: 5
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/Cargo.toml at line 5, Replace the placeholder authors entry in Cargo.toml (the authors field in the package metadata) so it contains real author information (for example "Your Name ") instead of "you"; update the authors array to include the correct name and email or organization, commit the change, and ensure it follows Cargo.toml formatting (quoted string inside the authors = [ ... ] array) so the package metadata is valid for functions that read crate authors.
+
+
+
+============================================================================
+File: src/components/Header.tsx
+Line: 76 to 78
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Header.tsx around lines 76 - 78, The Settings icon button in the Header component is missing an accessible label; update the button element (the one using btnStyle, onClick={onOpenSettings}, and rendering ) to include an appropriate aria-label (e.g., aria-label="設定" or aria-label="Settings") so screen readers can announce its purpose in addition to the existing title attribute.
+
+
+
+============================================================================
+File: src/components/Header.tsx
+Line: 46 to 48
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Header.tsx around lines 46 - 48, The displayed snippet count uses a plural noun regardless of value; update the rendering in the Header component (where snippetCount is used) to choose "snippet" vs "snippets" based on the numeric value (e.g., use a conditional or helper like snippetCount === 1 ? "snippet" : "snippets") so it shows "1 snippet" and "n snippets" otherwise, and keep the existing styling around the span that contains snippetCount.
+
+
+
+============================================================================
+File: src/hooks/useToast.ts
+Line: 10 to 26
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useToast.ts around lines 10 - 26, The hook useToast sets a timeout in showToast and never clears it on unmount, which can call setToast after unmount; add a useEffect cleanup that clears timerRef.current (using clearTimeout) and sets timerRef.current = null on unmount. In that cleanup effect reference the same timerRef used by showToast so any pending setTimeout is cancelled; keep showToast and setToast logic unchanged but ensure the effect runs once (empty deps) to avoid the memory leak.
+
+
+
+============================================================================
+File: src/components/Editor/TriggerInput.tsx
+Line: 12 to 44
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/Editor/TriggerInput.tsx around lines 12 - 44, The label in TriggerInput.tsx isn't associated with the input, hurting accessibility; update the  to use htmlFor and give the  a matching id (generate a stable unique id per instance, e.g., via React.useId() inside the TriggerInput component) so screen readers announce "Trigger" when the input (value/onChange input) receives focus.
+
+
+
+============================================================================
+File: src/components/SnippetList/CategoryChips.tsx
+Line: 64
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/SnippetList/CategoryChips.tsx at line 64, The current backgroundColor expression in CategoryChips (the backgroundColor: active ? color + "22" : "transparent" line) assumes 6-digit hex and breaks for other color formats; replace this string-concat approach by producing an actual translucent color value: either use CSS color-mix (e.g., set backgroundColor to a color-mix(...) expression using the existing color variable when active is true, with a fallback of "transparent"), or convert color to an rgba/hsla value via a small utility (or a library like tinycolor) and apply the desired alpha before assigning to backgroundColor; update the style assignment in CategoryChips to use the chosen method and include a graceful fallback for browsers that don’t support color-mix.
+
+
+
+============================================================================
+File: src/components/SnippetList/SnippetList.tsx
+Line: 62 to 69
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/components/SnippetList/SnippetList.tsx around lines 62 - 69, The code uses a non-null assertion filteredIndices[i]! when rendering SnippetItem which can hide misalignment bugs between filtered and filteredIndices; update the map to first resolve const originalIndex = filteredIndices[i]; if originalIndex is undefined, skip rendering or pass a safe fallback (e.g., continue/return null) and only call onSelect(originalIndex) when defined, and ensure selected={originalIndex === selectedIndex}; alternatively refactor upstream to produce a single array of { snippet, originalIndex } so SnippetItem receives a guaranteed originalIndex rather than relying on parallel arrays (affecting filtered, filteredIndices, selectedIndex, onSelect, and SnippetItem).
+
+
+
+============================================================================
+File: docs/03_development-workflow.md
+Line: 236 to 255
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/03_development-workflow.md around lines 236 - 255, The doc currently lists a Python install but only shows TypeScript usage with import { createFileLogger } from 'vibelogger'; remove or move the pip install instruction unless there's an explicit Python toolchain use, and instead add a verification step: confirm the existence of the vibelogger npm package on npmjs.com and whether a separate Python package exists on PyPI; if npm package exists, keep the npm install instruction and the TypeScript example (createFileLogger) and add a short note stating this project uses the Node/TS package only, otherwise replace the npm install with the correct package name or installation instructions and update the import symbol (createFileLogger) to match the actual library API.
+
+
+
+============================================================================
+File: docs/03_development-workflow.md
+Line: 322 to 325
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/03_development-workflow.md around lines 322 - 325, The two-line npm create example is incorrectly ordered; update the doc to use the correct non-interactive syntax by placing the double-dash separator before create-tauri-app options and supplying the project name via the --name option (for example: npm create tauri-app@latest -- --template react-ts --name espanso-manager), or note the interactive alternative (npm create tauri-app@latest) and verify the exact flags against the current create-tauri-app docs; replace the existing two-line fragment and any similar occurrences accordingly.
+
+
+
+============================================================================
+File: src-tauri/src/commands/espanso.rs
+Line: 17 to 20
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src-tauri/src/commands/espanso.rs around lines 17 - 20, The function get_default_base_yml_path currently uses dirs::home_dir().unwrap_or_default() which yields an empty string on failure and can produce invalid paths; change its signature to return a Result (e.g., Result or Result) and replace unwrap_or_default() with dirs::home_dir().ok_or_else(|| "home directory not found".into()) (or map_err to your chosen error type), then build and return the full path String on Ok(home) so callers (including the frontend command handler) can handle the error; update all call sites of get_default_base_yml_path to propagate or convert the Result instead of assuming a String.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 76 to 93
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 76 - 93, Augment the write_file and save flow that updates base.yml (including the hotkey/shortcut handler that writes to base_yml_path) to use an atomic-write + backup strategy: before overwriting base.yml create a copy named base.yml.backup, then write the new content to a temporary file (e.g., base.yml.tmp) and rename/move it to base.yml on success (ensuring rename is atomic on the platform); on startup or before reads add a simple crash-recovery check that detects a missing or corrupted base.yml and restores from base.yml.backup (and surface errors via the existing file_exists/read_file error paths) so consumers using write_file and base_yml_path are protected against partial writes and data loss.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 48 to 56
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 48 - 56, Add security validation before executing the Espanso binary referenced by the "Espanso の場所" logic: when resolving from PATH or a user-specified path, run a verification step that executes the binary with "espanso --version" and validates the output format, compare the binary checksum/signature against known Espanso release values (or reject if unavailable), and if on macOS/Windows verify code signature; spawn the process (used by "espanso start" / "espanso service start --unmanaged") with reduced privileges or sandboxing where possible and fail-safe to a warning/dialog if validation fails, logging the validation result and preventing execution of unverified binaries.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 127 to 130
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 127 - 130, Update the "Replace 入力欄" description to specify an accessible alternative for keyboard navigation: keep the Tab key inserting a tab character in the Replace textarea (white-space: pre) but document and implement an explicit shortcut to move focus out of the field (e.g., Ctrl+Tab to exit/advance focus and Shift+Tab to move focus backward), and mention the behavior in the docs; ensure the Replace textarea's keyboard handler (the component handling Tab insertion) also listens for the chosen focus-exit shortcuts and performs a proper focus change so keyboard-only users can navigate out of the field.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 145 to 147
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 145 - 147, Update the validation rules so they: 1) detect and reject duplicate "trigger" values across snippets (prevent duplicates being saved to base.yml), 2) validate "trigger" and "replace" text for YAML-unsafe characters (quotes, colons, newlines, tabs, leading/trailing spaces) or require proper escaping/quoting before writing to base.yml, and 3) enforce maximum length limits for "trigger" and "replace" fields (define and document reasonable caps). Also clarify and codify the behavior between "auto-save on navigation" and validation: enforce validation before any auto-save and block navigation if validation fails (or explicitly state the opposite if intended), and add user-facing toast messages that include specific validation failure reasons. Reference the existing concepts "trigger", "replace", "base.yml", and "auto-save on navigation" when making these changes.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 188 to 197
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 188 - 197, The CSV spec section "3.3 CSV フォーマット（独自形式）" and the example lines using trigger/replace need explicit rules for escape sequences: state that a literal backslash before special chars is encoded by doubling the backslash (e.g., \\n to represent backslash+n), a literal double-quote inside a quoted field is escaped as \" (and when you need a literal backslash before a quote it becomes \\\"), and replace fields must accept the literal escape tokens \n, \r\n, \t, \", \\ exactly as sequences (not translated) unless an implementation step decodes them; also add a short rule for malformed inputs stating the importer should either reject the row with a clear error or attempt best-effort normalization (document which behavior is chosen), and include a tiny formal grammar or link to a reference parsing algorithm/parser pseudocode for the trigger/replace quoted-field format so implementers know how to parse nested/duplicate escapes unambiguously.
+
+
+
+============================================================================
+File: docs/01_requirements.md
+Line: 76 to 87
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @docs/01_requirements.md around lines 76 - 87, Update the File I/O spec for the Rust Tauri commands (read_file, write_file, file_exists, pick_file, pick_save_path) to mandate path security and concurrent-access behavior: require canonicalizing and validating paths against an allowed app data root (reject any path with upward traversal or symlink escape), document using Rust std::fs::canonicalize + path.starts_with(app_data_dir) checks for read_file/write_file/file_exists; require atomic writes for write_file (write to temp file then rename) and document use of OS-level advisory locking (e.g., flock on Unix, CreateFile exclusive on Windows) or a cross-platform crate for exclusive locks on base.yml to prevent concurrent writers; define retry/backoff policy and user-visible error cases (e.g., if lock cannot be acquired within N seconds, return an explicit error so the frontend can show a prompt), specify detection of external edits via mtime/hash on read_file and a conflict resolution policy (recommended: fail write with conflict error and surface to UI, or optionally merge if format supports it), and state that multiple instances must acquire the same lock for base.yml so simultaneous writes are serialized and last-write-only is disallowed unless lock acquired. Include base.yml as an explicit example and spell out error codes/messages returned by the commands for lock contention, path-rejection, and conflict so the frontend can handle them.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 192
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts at line 192, The default snippet trigger string has an unintended leading space (" :new;") which prevents correct matching; locate the default snippet definition (e.g., the constant or object named defaultSnippet or DEFAULT_SNIPPET used around useSnippets.ts and the code path that calls TauriBridge.writeFile) and remove the leading space from the trigger value so it becomes ":new;" (or otherwise trim/validate triggers on creation). Ensure any code that constructs or writes the snippet uses the corrected trigger value and consider normalizing whitespace for incoming triggers.
+
+
+
+============================================================================
+File: src/hooks/useSnippets.ts
+Line: 165 to 188
+Type: potential_issue
+
+Prompt for AI Agent:
+Verify each finding against the current code and only fix it if needed.
+
+In @src/hooks/useSnippets.ts around lines 165 - 188, The exportYaml and exportCsv functions serialize the snippets state directly and therefore omit any pending edits; update both exportYaml and exportCsv to apply pending edits before serializing by invoking the same commit/apply routine used by saveToPath (e.g. call the function that applies pending edits or reuse saveToPath's commit step) so that exportYaml (which currently calls toYaml(snippets)) and exportCsv serialize the updated snippets after pending edits have been applied.
+
+
+
+Review completed ✔
