@@ -20,7 +20,6 @@ aText ライクな2ペイン構成で、コードエディタを開かずにス�
 | OS | バージョン |
 |----|-----------|
 | macOS | 12 Monterey 以降（Apple Silicon / Intel） |
-| Windows | 10 / 11 |
 
 ---
 
@@ -33,11 +32,6 @@ aText ライクな2ペイン構成で、コードエディタを開かずにス�
 3. 初回起動時に「開発元が未確認」の警告が出る場合:
    - `システム設定` > `プライバシーとセキュリティ` を開く
    - 「"Espanso Manager" は開発元を確認できないため...」の横にある `このまま開く` をクリック
-
-### Windows
-
-1. [Releases](https://github.com/sarap422/tauri-espanso-manager/releases) から `Espanso Manager_x.x.x_x64-setup.exe` をダウンロード
-2. インストーラを実行
 
 ### 初回起動
 
@@ -53,12 +47,12 @@ aText ライクな2ペイン構成で、コードエディタを開かずにス�
 | macOS | `~/Library/Application Support/espanso/match/base.yml` |
 | Windows | `%APPDATA%\espanso\match\base.yml` |
 
-macOS の場合、`~` はホームディレクトリ（例: `/Users/ユーザー名`）を意味します。
+macOS の場合、`~` はホームディレクトリ（例: `/Users/[ユーザー名]`）を意味します。
 
 実際のパスの例:
 
 ```
-macOS:   /Users/sara-hina/Library/Application Support/espanso/match/base.yml
+macOS:   /Users/[ユーザー名]/Library/Application Support/espanso/match/base.yml
 Windows: C:\Users\Username\AppData\Roaming\espanso\match\base.yml
 ```
 

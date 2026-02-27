@@ -2,7 +2,7 @@
 name = "espanso-manager"
 version = "0.1.0"
 description = "Espanso snippet manager"
-authors = ["sara-hina"]
+authors = ["[ユーザー名]"]
 edition = "2021"
 
 [lib]
